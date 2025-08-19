@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email & Notification Tester</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Email & Notification Tester</h1>
+        
+        <!-- Tab navigation -->
+        <div class="tabs">
+            <button class="tab-button active" data-tab="email">Email Test</button>
+            <button class="tab-button" data-tab="notification">Notification Test</button>
+        </div>
+        
+        <!-- Tab content -->
+        <div class="tab-content">
+            <!-- Email form -->
+            <div id="email-tab" class="tab-pane active">
+                <form id="emailForm">
+                    <div class="form-group">
+                        <label for="to">To:</label>
+                        <input type="email" id="to" name="to" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject:</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="body">Email Body:</label>
+                        <textarea id="body" name="body" rows="6" required></textarea>
+                    </div>
+                    
+                    <button type="submit">Send Email</button>
+                </form>
+            </div>
+            
+            <!-- Notification form -->
+            <div id="notification-tab" class="tab-pane">
+                <form id="notificationForm">
+                    <div class="form-group">
+                        <label for="notificationType">Notification Type:</label>
+                        <select id="notificationType" name="type" required>
+                            <option value="token">Token</option>
+                            <option value="topic">Topic</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="target">Target (Token or Topic):</label>
+                        <input type="text" id="target" name="target" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notificationTitle">Title:</label>
+                        <input type="text" id="notificationTitle" name="title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notificationBody">Body:</label>
+                        <textarea id="notificationBody" name="body" rows="4" required></textarea>
+                    </div>
+                    
+                    <button type="submit">Send Notification</button>
+                </form>
+            </div>
+        </div>
+        
+        <div id="loader" class="loader hidden">
+            <div class="spinner"></div>
+            <p id="loaderText">Processing...</p>
+        </div>
+        
+        <div id="message" class="message hidden"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
